@@ -1,11 +1,12 @@
-<!DOCTYPE html><html class="dark" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>CODAI | Building Smarter Software. Faster.</title>
 <!-- Fonts & Icons -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -68,7 +69,7 @@
                         "full": "0.75rem"
                     },
                     "spacing": {
-                        "margin-mobile": "16px",
+                        "margin-mobile": "24px",
                         "container-max": "1280px",
                         "unit": "8px",
                         "gutter": "24px",
@@ -103,13 +104,31 @@
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .scroll-reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
         .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+        
+        @media (max-width: 768px) {
+            .headline-xl-responsive { font-size: 36px; line-height: 44px; }
+            .section-padding { padding-top: 64px; padding-bottom: 64px; }
+        }
+        @media (min-width: 769px) {
+            .headline-xl-responsive { font-size: 64px; line-height: 72px; }
+            .section-padding { padding-top: 100px; padding-bottom: 100px; }
+        }
+
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
     </style>
 </head>
 <body class="overflow-x-hidden">
 <!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
-<div class="max-w-container-max mx-auto px-margin-desktop flex items-center justify-between h-20">
-<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tighter">CODAI</div>
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop flex items-center justify-between h-20">
+<div class="font-headline-md text-2xl md:text-headline-md font-bold text-on-surface tracking-tighter">CODAI</div>
+<!-- Desktop Nav -->
 <div class="hidden md:flex items-center gap-8">
 <a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1" href="#">About</a>
 <a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#services">Services</a>
@@ -117,84 +136,108 @@
 <a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#team">Team</a>
 <a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-300" href="#process">Process</a>
 </div>
-<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-label-md text-label-md font-bold active:scale-95 transition-transform">
+<div class="flex items-center gap-4">
+<button class="hidden sm:block bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-label-md text-label-md font-bold active:scale-95 transition-transform">
                 Get Started
             </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2 focus:outline-none" id="menu-toggle">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
 </div>
 </nav>
+<!-- Mobile Navigation Sidebar -->
+<div class="fixed inset-0 z-[60] bg-surface flex flex-col p-8 md:hidden" id="mobile-menu">
+<div class="flex justify-between items-center mb-12">
+<div class="font-headline-md text-2xl font-bold text-on-surface tracking-tighter">CODAI</div>
+<button class="text-on-surface" id="menu-close">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-6">
+<a class="text-xl font-headline-md text-primary" href="#">About</a>
+<a class="text-xl font-headline-md text-on-surface-variant mobile-link" href="#services">Services</a>
+<a class="text-xl font-headline-md text-on-surface-variant mobile-link" href="#projects">Projects</a>
+<a class="text-xl font-headline-md text-on-surface-variant mobile-link" href="#team">Team</a>
+<a class="text-xl font-headline-md text-on-surface-variant mobile-link" href="#process">Process</a>
+</div>
+<button class="mt-auto bg-primary-container text-on-primary-container w-full py-4 rounded-full font-bold">
+        Get Started
+    </button>
+</div>
 <!-- Hero Section -->
 <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
 <div class="absolute inset-0 z-0">
-<div class="orange-bloom absolute top-1/2 left-3/4 w-[600px] h-[600px] -translate-y-1/2"></div>
-<div class="orange-bloom absolute -bottom-40 -left-20 w-[400px] h-[400px]"></div>
+<div class="orange-bloom absolute top-1/2 left-3/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] -translate-y-1/2"></div>
+<div class="orange-bloom absolute -bottom-40 -left-20 w-[200px] md:w-[400px] h-[200px] md:h-[400px]"></div>
 </div>
-<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter relative z-10">
-<div class="flex flex-col justify-center">
-<div class="inline-flex items-center gap-2 text-primary-container mb-6">
-<span class="w-12 h-[1px] bg-primary-container"></span>
-<span class="font-label-md text-label-md tracking-widest uppercase">Introducing CODAI</span>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-gutter relative z-10">
+<div class="flex flex-col justify-center text-center lg:text-left">
+<div class="inline-flex items-center justify-center lg:justify-start gap-2 text-primary-container mb-6">
+<span class="w-8 md:w-12 h-[1px] bg-primary-container hidden sm:block"></span>
+<span class="font-label-md text-xs md:text-label-md tracking-widest uppercase">Introducing CODAI</span>
 </div>
-<h1 class="font-headline-xl text-headline-xl mb-8 leading-tight">
-                    Building <span class="text-primary-container">Smarter</span> Software. <br>Faster.
-                </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-10 opacity-80 leading-relaxed">
-                    We combine cutting-edge technology with human-centered design to help teams automate workflows, make smarter decisions, and move faster.
-                </p>
-<div class="flex flex-wrap gap-4">
+<h1 class="font-headline-xl headline-xl-responsive mb-6 md:mb-8 leading-tight">
+                Building <span class="text-primary-container">Smarter</span> Software. <br class="hidden md:block"/>Faster.
+            </h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-lg mb-10 mx-auto lg:mx-0 opacity-80 leading-relaxed">
+                We combine cutting-edge technology with human-centered design to help teams automate workflows, make smarter decisions, and move faster.
+            </p>
+<div class="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
 <button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-label-md text-label-md font-bold hover:brightness-110 transition-all">
-                        View Projects
-                    </button>
+                    View Projects
+                </button>
 <button class="border border-white/20 bg-white/5 hover:bg-white/10 px-8 py-4 rounded-full font-label-md text-label-md font-bold transition-all">
-                        Our Process
-                    </button>
+                    Our Process
+                </button>
 </div>
 </div>
-<div class="relative hidden lg:flex items-center justify-center">
-<div class="relative w-full aspect-square max-w-[500px]">
-<img alt="CODAI Brand Visual" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmD4hVmb4qWldBsqU8dy_Hm1RUzwv6r0kcARW_wYhkuo4M6ikNJeh-CgcxUBQ0WQBDPD7sjaFHZc35wX06IqNFBRfZFIpHpX6H-WeL00xfgkCnprcTICX6dU0DLi1ob7Ejtfsap4n1PKVqtRBkgLTYEmSkexq4bDJwYwewWIDu0M7MppyjnJwHWo-xPAzPZyixSnXkXSEPe4y4ot4B8dmzMEeF6N24BLhQqKDWTYVTPT8TpUk3MaPk2lPL2WIeJbBklQ">
+<div class="relative flex items-center justify-center">
+<div class="relative w-full aspect-square max-w-[400px] md:max-w-[500px]">
+<img alt="CODAI Brand Visual" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmD4hVmb4qWldBsqU8dy_Hm1RUzwv6r0kcARW_wYhkuo4M6ikNJeh-CgcxUBQ0WQBDPD7sjaFHZc35wX06IqNFBRfZFIpHpX6H-WeL00xfgkCnprcTICX6dU0DLi1ob7Ejtfsap4n1PKVqtRBkgLTYEmSkexq4bDJwYwewWIDu0M7MppyjnJwHWo-xPAzPZyixSnXkXSEPe4y4ot4B8dmzMEeF6N24BLhQqKDWTYVTPT8TpUk3MaPk2lPL2WIeJbBklQ"/>
 <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
 </div>
-
 </div>
 </div>
 </section>
 <!-- Services Grid (Bento Style) -->
-<section class="py-margin-desktop relative" id="services">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-16">
-<h2 class="font-headline-lg text-headline-lg mb-4">Our Expertise</h2>
+<section class="section-padding relative" id="services">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="text-center mb-12 md:mb-16">
+<h2 class="font-headline-lg text-3xl md:text-headline-lg mb-4">Our Expertise</h2>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Scalable solutions tailored for high-performance enterprises.</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 <!-- Custom Software -->
-<div class="md:col-span-2 glass-card p-10 rounded-xl hover:border-primary-container/50 transition-all group">
+<div class="sm:col-span-2 glass-card p-8 md:p-10 rounded-xl hover:border-primary-container/50 transition-all group">
 <span class="material-symbols-outlined text-primary-container text-4xl mb-6">developer_mode</span>
-<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-primary-container transition-colors">Custom Software</h3>
+<h3 class="font-headline-md text-2xl md:text-headline-md mb-4 group-hover:text-primary-container transition-colors">Custom Software</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Bespoke engineering designed to solve your unique operational bottlenecks with zero compromise.</p>
 </div>
 <!-- AI Integration -->
-<div class="glass-card p-10 rounded-xl hover:border-primary-container/50 transition-all group">
+<div class="glass-card p-8 md:p-10 rounded-xl hover:border-primary-container/50 transition-all group">
 <span class="material-symbols-outlined text-primary-container text-4xl mb-6">memory</span>
-<h3 class="font-headline-md text-headline-md mb-4 text-2xl group-hover:text-primary-container transition-colors">AI &amp; ML</h3>
+<h3 class="font-headline-md text-xl md:text-2xl mb-4 group-hover:text-primary-container transition-colors">AI &amp; ML</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Intelligent automation that learns and adapts.</p>
 </div>
 <!-- UI/UX -->
-<div class="glass-card p-10 rounded-xl hover:border-primary-container/50 transition-all group">
+<div class="glass-card p-8 md:p-10 rounded-xl hover:border-primary-container/50 transition-all group">
 <span class="material-symbols-outlined text-primary-container text-4xl mb-6">palette</span>
-<h3 class="font-headline-md text-headline-md mb-4 text-2xl group-hover:text-primary-container transition-colors">UI/UX</h3>
+<h3 class="font-headline-md text-xl md:text-2xl mb-4 group-hover:text-primary-container transition-colors">UI/UX</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Premium digital experiences built for impact.</p>
 </div>
 <!-- Cloud -->
-<div class="glass-card p-10 rounded-xl hover:border-primary-container/50 transition-all group">
+<div class="glass-card p-8 md:p-10 rounded-xl hover:border-primary-container/50 transition-all group">
 <span class="material-symbols-outlined text-primary-container text-4xl mb-6">cloud_done</span>
-<h3 class="font-headline-md text-headline-md mb-4 text-2xl group-hover:text-primary-container transition-colors">Cloud</h3>
+<h3 class="font-headline-md text-xl md:text-2xl mb-4 group-hover:text-primary-container transition-colors">Cloud</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Scalable infrastructure for global growth.</p>
 </div>
 <!-- SaaS -->
-<div class="md:col-span-2 lg:col-span-3 glass-card p-10 rounded-xl hover:border-primary-container/50 transition-all group flex flex-col md:flex-row items-center gap-10">
+<div class="sm:col-span-2 lg:col-span-3 glass-card p-8 md:p-10 rounded-xl hover:border-primary-container/50 transition-all group flex flex-col md:flex-row items-center gap-10">
 <div class="flex-1">
 <span class="material-symbols-outlined text-primary-container text-4xl mb-6">auto_awesome</span>
-<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-primary-container transition-colors">SaaS Platforms</h3>
+<h3 class="font-headline-md text-2xl md:text-headline-md mb-4 group-hover:text-primary-container transition-colors">SaaS Platforms</h3>
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Developing robust subscription ecosystems that scale seamlessly from 1 to 1M users.</p>
 </div>
 <div class="w-full md:w-1/3 bg-surface-container-high aspect-video rounded-lg overflow-hidden border border-white/5 relative">
@@ -205,155 +248,157 @@
 </div>
 </section>
 <!-- Featured Projects -->
-<section class="py-margin-desktop bg-surface-container-lowest" id="projects">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<h2 class="font-headline-lg text-headline-lg mb-16 text-center">Featured Impact</h2>
-<div class="space-y-32">
+<section class="section-padding bg-surface-container-lowest" id="projects">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<h2 class="font-headline-lg text-3xl md:text-headline-lg mb-12 md:mb-16 text-center">Featured Impact</h2>
+<div class="space-y-20 md:space-y-32">
 <!-- AbsenceLess -->
-<div class="flex flex-col lg:flex-row items-center gap-16 scroll-reveal active">
-<div class="flex-1">
-<span class="text-primary-container font-label-md text-label-md mb-2 block">Enterprise Automation</span>
-<h3 class="font-headline-xl text-headline-xl mb-6">AbsenceLess</h3>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 opacity-80 leading-relaxed">
-                            A high-precision Smart Attendance system designed for large-scale organizations. Utilizing facial recognition and geolocation to eliminate manual errors and streamline payroll cycles.
-                        </p>
-<div class="flex gap-2 flex-wrap mb-10">
+<div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-16 scroll-reveal">
+<div class="flex-1 text-center lg:text-left">
+<span class="text-primary-container font-label-md text-sm mb-2 block">Enterprise Automation</span>
+<h3 class="font-headline-xl text-4xl md:text-headline-xl mb-6">AbsenceLess</h3>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant mb-8 opacity-80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        A high-precision Smart Attendance system designed for large-scale organizations. Utilizing facial recognition and geolocation to eliminate manual errors and streamline payroll cycles.
+                    </p>
+<div class="flex gap-2 flex-wrap mb-10 justify-center lg:justify-start">
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">Dynamic QR</span>
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">Scalable Backend</span>
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">Real-time Analytics</span>
 </div>
 <a class="inline-flex items-center gap-2 text-primary-container font-bold hover:gap-4 transition-all" href="#">
-                            Explore Case Study <span class="material-symbols-outlined">arrow_forward</span>
+                        Explore Case Study <span class="material-symbols-outlined">arrow_forward</span>
 </a>
 </div>
-<div class="flex-1 w-full"><div class="aspect-[16/10] bg-surface-container-highest rounded-2xl overflow-hidden border border-white/10 relative group"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="AbsenceLess Smart Attendance Platform Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN4RVYChGPZla46tKWx4V-6M4M4vK2iP4z7JRFENh0dqD64K-Vif0TDjCx3ubpGB5BfC034zRYA0J7KOCZUR9sZIqdwnzr34q3ZztSqjWnfjwkHmFXiBrYKYZSmGPpE0w54iuTdCI4QgGw84CbdLAUxHCDgx4TntNpDm8DbVTrrJG7jyyZK5leIpXK-lL4wIfPx8NaWd-QnCTAc5nvw7P2g-Ghb0TutEajWQn7qyUbuTUj69SCk1YjWU6VTw1DGD4TwQ"><div class="absolute inset-0 bg-gradient-to-tl from-primary-container/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div></div></div>
+<div class="flex-1 w-full">
+<div class="aspect-[16/10] bg-surface-container-highest rounded-2xl overflow-hidden border border-white/10 relative group">
+<img alt="AbsenceLess Platform" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA18rdPzuILdQQK-nc1m9av_7G9kJfo9lJ1Ct2Yyxr3kzCOSs_g5ziZfNQ9eQhRKVfvs_LZcFymdw9ScuOsBA8Jy8hpyO61Cg6p-JTgwj7ojR_at_Yz54QYrwKRLaLhLavTgoq9bU4ue913i_jnG4UW_yY6ya_NEr4MrNMDeoG8VpovJbMab2oPc7QPm-DYHIvv40H5s88wNzgLpV0Pm5OnQjdTrvqspFZi4PfAw7vr3DDLjGY37JmKh9BShGBT3LUvFg"/>
+<div class="absolute inset-0 bg-gradient-to-tl from-primary-container/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
 </div>
 <!-- Taswera ERP -->
-<div class="flex flex-col lg:flex-row-reverse items-center gap-16 scroll-reveal active">
-<div class="flex-1">
-<span class="text-primary-container font-label-md text-label-md mb-2 block">Creative Business Solutions</span>
-<h3 class="font-headline-xl text-headline-xl mb-6">Taswera ERP</h3>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 opacity-80 leading-relaxed">
-                            Specifically engineered for photography business management, Taswera ERP centralizes bookings, client deliveries, and financial reporting into a single cinematic interface.
-                        </p>
-<div class="flex gap-2 flex-wrap mb-10">
+<div class="flex flex-col lg:flex-row-reverse items-center gap-8 lg:gap-16 scroll-reveal">
+<div class="flex-1 text-center lg:text-left">
+<span class="text-primary-container font-label-md text-sm mb-2 block">Creative Business Solutions</span>
+<h3 class="font-headline-xl text-4xl md:text-headline-xl mb-6">Taswera ERP</h3>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant mb-8 opacity-80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Specifically engineered for photography business management, Taswera ERP centralizes bookings, client deliveries, and financial reporting into a single cinematic interface.
+                    </p>
+<div class="flex gap-2 flex-wrap mb-10 justify-center lg:justify-start">
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">FinTech</span>
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">Asset Management</span>
 <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-label-md">CRM Integration</span>
 </div>
 <a class="inline-flex items-center gap-2 text-primary-container font-bold hover:gap-4 transition-all" href="#">
-                            Explore Case Study <span class="material-symbols-outlined">arrow_forward</span>
+                        Explore Case Study <span class="material-symbols-outlined">arrow_forward</span>
 </a>
 </div>
 <div class="flex-1 w-full">
 <div class="aspect-[16/10] bg-surface-container-highest rounded-2xl overflow-hidden border border-white/10 relative group">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A sleek digital product interface for Taswera ERP, showcasing a photography studio management dashboard. The UI is dark themed with amber accents, displaying booking calendars and gallery previews. Soft shadows and glassmorphism elements create depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvstfxfqaACEpGihOPZEZ7fFDAaxQI4RhdY-xAYPnsoJ1iwt0O7DCLyAs1AlDf0pvBSn9bfDOF1GvXuYHv0m3qe3AGu5u3rKNvgUwj0sGblvB8cnuMN4Z4wmokF3rrGJtcatqViQNKplyY1hMnRprDkogHgKz1FfroK3RPPEP6AF3V0RHtV9UjEj_YjygLD9Ozmmqi4WMc56OrODMrv4DfcBeIvKYZUEUsxrOWQXjPdpdmbDHPVIRy">
+<img alt="Taswera ERP Interface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvstfxfqaACEpGihOPZEZ7fFDAaxQI4RhdY-xAYPnsoJ1iwt0O7DCLyAs1AlDf0pvBSn9bfDOF1GvXuYHv0m3qe3AGu5u3rKNvgUwj0sGblvB8cnuMN4Z4wmokF3rrGJtcatqViQNKplyY1hMnRprDkogHgKz1FfroK3RPPEP6AF3V0RHtV9UjEj_YjygLD9Ozmmqi4WMc56OrODMrv4DfcBeIvKYZUEUsxrOWQXjPdpdmbDHPVIRy"/>
 <div class="absolute inset-0 bg-gradient-to-tl from-primary-container/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-</section><section class="py-margin-desktop relative overflow-hidden" id="absenceless-detail">
-<div class="absolute inset-0 orange-bloom w-[600px] h-[600px] -left-40 top-1/2 -translate-y-1/2 opacity-20"></div>
-
 </section>
 <!-- Team Section -->
-<section class="py-margin-desktop relative" id="team">
+<section class="section-padding relative" id="team">
 <div class="absolute inset-0 orange-bloom w-[800px] h-[800px] mx-auto top-1/2 -translate-y-1/2 opacity-30"></div>
-<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center">
-<h2 class="font-headline-lg text-headline-lg mb-16">BEHIND CODAI</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop relative z-10 text-center">
+<h2 class="font-headline-lg text-3xl md:text-headline-lg mb-12 md:mb-16">BEHIND CODAI</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
 <!-- CEO -->
 <div class="group">
-<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="relative mb-6 mx-auto w-40 h-40 md:w-48 md:h-48">
 <div class="absolute inset-0 border-2 border-primary-container/20 rounded-full group-hover:border-primary-container transition-all scale-110"></div>
 <div class="w-full h-full rounded-full overflow-hidden border-2 border-white/10">
-<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of Abdelrahman Nader, CEO &amp; Founder. He is a young visionary leader with a confident expression, dressed in a sharp business suit. The background is a minimalist studio setting with moody, cinematic lighting that complements the dark mode brand style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwSil76WLnhUG5V4qW9V7iHScwI3Uw-qp80pQgOqQhU87y3l47QMM96Z1buEq-qBzrPEcig8j5jit8nqNxm0m6APz3orpsq6gFxCEnfWKutVuxpniLy2_apQ2nxR0lNEZ-Ann3EK4eHMR7U2OgsFnJPrDy9X1aFs9FxlYwzsZYGSleffj3L482DkOQvgTe7LTFhhnjkUJz6siI5bpJ6DI5xGIyIp-32EtOQVkaGQoklS_nM0GjnV8t8PrdGudAbAbX6Q">
+<img alt="Abdelrahman Nader" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNWHCpw-_paGJq45a30zzQQsX9hQRTafkYekZmN2XB0CGDikUrORiBDhjFeHa8cc0bKc0pZueYMuxYnjXH5nPIu_lhJu6MAMTiSSv50W5LMpFVJI6NpEjH1pVF9nxhVvFdBzmH6D_pb2mXfui2Db2kz7AN-n5rJWJhSKKOyLZ5OR9A_eHf5zYQXgdTVYMn2X87Pk0VicNytA1irIybKwyNxC907-NBbeKoTSJLL7uhF5bRpFK879YoWFhZ7aYX3hdPog"/>
 </div>
 </div>
-<h4 class="font-headline-md text-2xl mb-1">Abdelrahman Nader</h4>
+<h4 class="font-headline-md text-xl md:text-2xl mb-1">Abdelrahman Nader</h4>
 <p class="text-primary-container font-label-md text-xs uppercase tracking-widest">CEO &amp; Founder</p>
 </div>
 <!-- CTO -->
 <div class="group">
-<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="relative mb-6 mx-auto w-40 h-40 md:w-48 md:h-48">
 <div class="absolute inset-0 border-2 border-primary-container/20 rounded-full group-hover:border-primary-container transition-all scale-110"></div>
 <div class="w-full h-full rounded-full overflow-hidden border-2 border-white/10">
-<img alt="Ali Emad" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG96p-QBwdby1Bj4xxaaBKxTbOgRHP9IcuKlgbYGVuqSKTKYhW8ZXRMj-AligZM5Ol09F0BXgtHVMMsXXNXbYgLH-HcQFBvYoLbug3O5WaPz1En6r1neMwZWdRMb6qddzz_RPaXRXdkQFE0IbE24eJ8-EV6_zaqf6GEHiyHK7fUd_KAIu4uHzKI6fVisYb7t-LcW_GI8lAzT4ExuF0pcvJUjrYE-vLQB2VU6GkNK3eu39WqYaG5rKLisnkpjtYEXnSSg">
+<img alt="Ali Emad" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY4Wpuv-yeM-drmRBBTAcyRufAMnRrhlGIvLtTra2KuWkpr4fC3ym0iwwW_MUfWmPA3eRVOSSCGsUJQyij7LM-Y2V8b6rP6WSaK20xDpEl8cvARLJ4aY3TM9oKnBslX34lvYMaafs8-N--rqUUQz2qfIgKz4T_YPni4Y9cQCQkA8cw0QGUb5bu5k5Pi7jDsHkIn78QL_XyRrxQP8ad9jsN_W3cTzXyv93xmKkWMt21C5vvDIWGQEOP2NLA7JBk7AZwHA"/>
 </div>
 </div>
-<h4 class="font-headline-md text-2xl mb-1">Ali Emad</h4>
+<h4 class="font-headline-md text-xl md:text-2xl mb-1">Ali Emad</h4>
 <p class="text-primary-container font-label-md text-xs uppercase tracking-widest">CTO &amp; Co-Founder</p>
 </div>
 <!-- CMO -->
 <div class="group">
-<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="relative mb-6 mx-auto w-40 h-40 md:w-48 md:h-48">
 <div class="absolute inset-0 border-2 border-primary-container/20 rounded-full group-hover:border-primary-container transition-all scale-110"></div>
 <div class="w-full h-full rounded-full overflow-hidden border-2 border-white/10">
-<img alt="Lujin Nabil" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvYjT8_8BR0pD_nFvcN2-nkzZZ3GDHoi64RByzvEDJc3S8Y_m6LJcfOW3xG5GYbEqET1WHUH-I_YogS4KMO9ET5vYwNy-Aoqx12POF__m-0Df3TuR6c7E_k77p8Zc4sm5z5LfdF0tSyuTEa8Yx4SEBw4TMO0pg2Vo6J7BBrpB9iiS8h3-Z4jgXDZxRGm7YoiIaY-TkMRPt_lbEsBgAwAtbCJCjRwiHnTGUD3nJHzoH1nVnuQ5Wkn2wr2m8MzPuYcPJUQ">
+<img alt="Lujyne Nabil" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq9reNT_uXxOYFMmrX_H7ui-wRp-Lf8dXiF8YDiEfCSR19fTzW3oMm61ilwjxkyP_oVtzs5ytD_DnP19kMpacFPL4PBAGLmMl61fF8IvLxM3Y3sf2wNyc3Gy5x3-64dFZJjUmGIyCPtYDREbQ_nW55kZwJ4vQBMOwUgoLSEzXRP0LmIIn0EnFAMsYkC_MhJxfveO8w6Eho5en6wRz0K4H6G4e8zoaxx-4P1DLrNsh3-yKOJikL8MoJ7W2qhcQVqInSew"/>
 </div>
 </div>
-<h4 class="font-headline-md text-2xl mb-1">lujyne Nabil</h4>
+<h4 class="font-headline-md text-xl md:text-2xl mb-1">Lujyne Nabil</h4>
 <p class="text-primary-container font-label-md text-xs uppercase tracking-widest">CMO</p>
 </div>
-<!-- Legal Advisor -->
+<!-- Legal -->
 <div class="group">
-<div class="relative mb-6 mx-auto w-48 h-48">
+<div class="relative mb-6 mx-auto w-40 h-40 md:w-48 md:h-48">
 <div class="absolute inset-0 border-2 border-primary-container/20 rounded-full group-hover:border-primary-container transition-all scale-110"></div>
 <div class="w-full h-full rounded-full overflow-hidden border-2 border-white/10">
-<img alt="Mahmoud Mohamed" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVWMl3gh5LUdSEZhGLIdVHU8YbSMvY2mdFyi8ruz3OXDmM1T08I_HNTUJLku3NwFzqr24OvEHa_mMlLS6gLCoAdFAazc1vzU94ILL2gQOoVdwF8Blv4hbfj-cQgztOnBMV-WvyeExkZMAn1n-Y2gQ2R5Maeh7IeGPLri9vA4qoYywFJ03eL-ZYAiZ8pDojrs0d7RFlkN2itK6d6ibaQPf0187DaR98b9H2EwxVwiyOhZltJeXYOfNUdV3-AzPM_mjuHQ">
+<img alt="Mahmoud Mohamed" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfpH8gessg9rf5IfEasEhZVO4OnYwvkV6Ak2Np-gyGGDrtcIrQxF5z_kULbZZ-eUSNcei-wa_Ph0_dNPKDeTV5YKm9CfCTVjTNWQdGLqt1W8RlApIyy92N0fszmTu798V4bR-vbA5Yvhu53nD5nKrYz1Ke7THGW97Ni1E3HVjCuFwc24wGDc5td6rAwq5hPpPdX7VN6aQLeSSgFxPj5JSirAziBkXIhBMyOxNHNlaGScYzGnHVhoYXstaTRV-6FuZyig"/>
 </div>
 </div>
-<h4 class="font-headline-md text-2xl mb-1">Mahmoud Mohamed</h4>
+<h4 class="font-headline-md text-xl md:text-2xl mb-1">Mahmoud Mohamed</h4>
 <p class="text-primary-container font-label-md text-xs uppercase tracking-widest">Legal Advisor</p>
 </div>
 </div>
 </div>
 </section>
 <!-- Process Section -->
-<section class="py-margin-desktop bg-surface-container-low" id="process">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<h2 class="font-headline-lg text-headline-lg mb-16 text-center">Engineered For Success</h2>
+<section class="section-padding bg-surface-container-low" id="process">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<h2 class="font-headline-lg text-3xl md:text-headline-lg mb-12 md:mb-16 text-center">Engineered For Success</h2>
 <div class="relative">
-<!-- Connecting Line -->
+<!-- Connecting Line (Desktop Only) -->
 <div class="hidden lg:block absolute top-12 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
 <!-- Step 1 -->
-<div class="relative flex flex-col items-center text-center">
-<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-colors">
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-20 md:w-24 h-20 md:h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-all">
 <span class="material-symbols-outlined text-primary-container text-3xl">search</span>
 </div>
 <h5 class="font-headline-md text-xl mb-3">Discovery</h5>
 <p class="font-body-md text-body-md text-on-surface-variant text-sm opacity-60">Defining project parameters and business goals.</p>
 </div>
 <!-- Step 2 -->
-<div class="relative flex flex-col items-center text-center">
-<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10">
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-20 md:w-24 h-20 md:h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-all">
 <span class="material-symbols-outlined text-primary-container text-3xl">architecture</span>
 </div>
 <h5 class="font-headline-md text-xl mb-3">Architecture</h5>
 <p class="font-body-md text-body-md text-on-surface-variant text-sm opacity-60">Mapping the technical blueprint and stack.</p>
 </div>
 <!-- Step 3 -->
-<div class="relative flex flex-col items-center text-center">
-<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10">
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-20 md:w-24 h-20 md:h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-all">
 <span class="material-symbols-outlined text-primary-container text-3xl">code</span>
 </div>
 <h5 class="font-headline-md text-xl mb-3">Development</h5>
 <p class="font-body-md text-body-md text-on-surface-variant text-sm opacity-60">Agile sprints with high-performance code.</p>
 </div>
 <!-- Step 4 -->
-<div class="relative flex flex-col items-center text-center">
-<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10">
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-20 md:w-24 h-20 md:h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-all">
 <span class="material-symbols-outlined text-primary-container text-3xl">rocket_launch</span>
 </div>
 <h5 class="font-headline-md text-xl mb-3">Deployment</h5>
 <p class="font-body-md text-body-md text-on-surface-variant text-sm opacity-60">Rigorous testing and seamless go-live.</p>
 </div>
 <!-- Step 5 -->
-<div class="relative flex flex-col items-center text-center">
-<div class="w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10">
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-20 md:w-24 h-20 md:h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-primary-container transition-all">
 <span class="material-symbols-outlined text-primary-container text-3xl">support_agent</span>
 </div>
 <h5 class="font-headline-md text-xl mb-3">Support</h5>
@@ -364,90 +409,114 @@
 </div>
 </section>
 <!-- Footer -->
-<footer class="bg-surface-container-lowest w-full py-margin-desktop border-t border-white/5">
-<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
-<div class="md:col-span-2">
-<div class="font-headline-md text-headline-md text-on-surface mb-6 font-bold tracking-tighter">CODAI</div>
+<footer class="bg-surface-container-lowest w-full py-12 md:py-margin-desktop border-t border-white/5">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 lg:gap-gutter">
+<div class="sm:col-span-2">
+<div class="font-headline-md text-3xl md:text-headline-md text-on-surface mb-6 font-bold tracking-tighter">CODAI</div>
 <p class="font-body-md text-body-md text-on-tertiary-fixed-variant max-w-sm mb-8">
-                    Empowering modern businesses with software that adapts, learns, and grows. Egypt's premier startup for bespoke technical engineering.
-                </p>
-<div class="space-y-3">
-<a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors" href="mailto:bido.nader@gmail.com">
+                Empowering modern businesses with software that adapts, learns, and grows. Egypt's premier startup for bespoke technical engineering.
+            </p>
+<div class="space-y-4">
+<a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors min-h-[44px]" href="mailto:bido.nader@gmail.com">
 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                        bido.nader@gmail.com
-                    </a>
-<div class="flex items-center gap-3 text-on-surface">
+                    bido.nader@gmail.com
+                </a>
+<div class="flex items-center gap-3 text-on-surface min-h-[44px]">
 <span class="material-symbols-outlined text-primary text-xl">location_on</span>
-                        Cairo, Egypt
-                    </div>
-<a href="https://www.instagram.com/codai_eg/" class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors" target="_blank"><span class="material-symbols-outlined text-primary text-xl">photo_camera</span>@codai_eg</a></div>
+                    Cairo, Egypt
+                </div>
+<a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors min-h-[44px]" href="https://www.instagram.com/codai_eg/" target="_blank">
+<span class="material-symbols-outlined text-primary text-xl">photo_camera</span>
+                    @codai_eg
+                </a>
+</div>
 </div>
 <div>
 <h4 class="font-label-md text-label-md uppercase tracking-widest text-primary-container mb-6">Explore</h4>
 <ul class="space-y-4">
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">About Us</a></li>
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Services</a></li>
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Featured Projects</a></li>
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Careers</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#">About Us</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#services">Services</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#projects">Featured Projects</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#">Careers</a></li>
 </ul>
 </div>
 <div>
 <h4 class="font-label-md text-label-md uppercase tracking-widest text-primary-container mb-6">Legal</h4>
 <ul class="space-y-4">
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
-<li class=""><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Contact Us</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-secondary transition-colors block py-2" href="#">Contact Us</a></li>
 </ul>
 </div>
 </div>
-<div class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-<p class="font-body-md text-body-md text-on-tertiary-fixed-variant opacity-80">© 2024 CODAI. All rights reserved.</p>
-<div class="flex gap-6">
-<a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all" href="https://www.instagram.com/codai_eg/" target="_blank" aria-label="Instagram"><span class="material-symbols-outlined text-primary text-xl">photo_camera</span></a>
-<a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all" href="#">
-<span class="material-symbols-outlined text-sm">public</span>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop mt-12 md:mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant opacity-80 text-center md:text-left">© 2024 CODAI. All rights reserved.</p>
+<div class="flex gap-4">
+<a aria-label="Instagram" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all" href="https://www.instagram.com/codai_eg/" target="_blank">
+<span class="material-symbols-outlined text-primary text-2xl">photo_camera</span>
+</a>
+<a aria-label="Globe" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined text-2xl">public</span>
 </a>
 </div>
 </div>
 </footer>
 <script>
-        // Simple Intersection Observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1
-        };
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-
-        // Smooth scroll for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
         });
-    </script>
+    }, observerOptions);
 
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const target = document.querySelector(targetId);
+            if (target) {
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.remove('active');
+                document.body.classList.remove('overflow-hidden');
+                
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
 
+    // Mobile Menu Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
 
+    const openMenu = () => {
+        mobileMenu.classList.add('active');
+        document.body.classList.add('overflow-hidden');
+    };
 
+    const closeMenu = () => {
+        mobileMenu.classList.remove('active');
+        document.body.classList.remove('overflow-hidden');
+    };
 
-
-
-
-
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+</script>
 </body></html>
